@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>happy birthday babbyyy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: serif; }
+    .fade-in { animation: fadeIn 1s ease-in-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass {
+      backdrop-filter: blur(8px) saturate(120%);
+      border: 1px solid rgba(255,182,193,0.2);
+    }
+    .float-heart {
+      animation: floatHeart 3s infinite ease-in-out;
+    }
+    @keyframes floatHeart {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      border-radius: 0.75rem;
+      padding: 0.5rem 1rem;
+      transition: background 0.2s, color 0.2s, font-weight 0.2s;
+      margin-bottom: 0.5rem;
+      border: 2px solid transparent;
+    }
+    .option-label.selected {
+      background: #fbb6ce;
+      color: #be185d;
+      font-weight: bold;
+      border-color: #f472b6;
+    }
+    .option-label input[type="radio"] {
+      accent-color: #fbb6ce;
+      margin-right: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-pink-50 via-rose-50 to-pink-100 min-h-screen flex flex-col items-center relative overflow-hidden font-serif text-rose-900">
+  <!-- Floating hearts -->
+  <svg class="absolute bottom-10 left-10 w-6 h-6 text-rose-300 opacity-90 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+  <svg class="absolute bottom-20 right-16 w-8 h-8 text-pink-400 opacity-30 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+  <svg class="absolute top-20 left-1/4 w-10 h-10 text-rose-200 opacity-25 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+
+  <h1 class="fixed top-16 left-1/2 transform -translate-x-1/2 text-4xl font-bold text-rose-600 mb-6 fade-in">Happpiestttt Birthdayyyyy 🎉</h1>
+<div class="mt-40 w-full max-w-4xl px-2">
+  <div id="mcqGrid" class="grid grid-cols-1 md:grid-cols-3 gap-10 min-h-[60vh]">
+    
+    <div class="bg-white/80 rounded-2xl shadow-xl flex flex-col justify-center items-center p-8 text-center fade-in h-full">
+      <p class="text-xl text-rose-700 mb-6 font-semibold">If a tomato became president, what would its first law be?</p>
+      <form class="flex flex-col w-full max-w-xs mx-auto gap-3">
+        <label class="option-label"><input type="radio" name="mcq1" value="Free ketchup for all" class="mr-2"> Free ketchup for all</label>
+        <label class="option-label"><input type="radio" name="mcq1" value="No cutting allowed" class="mr-2"> No cutting allowed</label>
+        <label class="option-label"><input type="radio" name="mcq1" value="Ban salads" class="mr-2"> Ban salads</label>
+        <label class="option-label"><input type="radio" name="mcq1" value="Mandatory pizza Fridays" class="mr-2"> Mandatory pizza Fridays</label>
+      </form>
+    </div>
+    
+    <div class="bg-white/80 rounded-2xl shadow-xl flex flex-col justify-center items-center p-8 text-center fade-in h-full">
+      <p class="text-xl text-rose-700 mb-6 font-semibold">What’s the national animal of Mars?</p>
+      <form class="flex flex-col w-full max-w-xs mx-auto gap-3">
+        <label class="option-label"><input type="radio" name="mcq2" value="Red Panda" class="mr-2"> Red Panda</label>
+        <label class="option-label"><input type="radio" name="mcq2" value="Space Cow" class="mr-2"> Space Cow</label>
+        <label class="option-label"><input type="radio" name="mcq2" value="Alien Goldfish" class="mr-2"> Alien Goldfish</label>
+        <label class="option-label"><input type="radio" name="mcq2" value="Dust Bunny" class="mr-2"> Dust Bunny</label>
+      </form>
+    </div>
+    
+    <div class="bg-white/80 rounded-2xl shadow-xl flex flex-col justify-center items-center p-8 text-center fade-in h-full">
+      <p class="text-xl text-rose-700 mb-6 font-semibold">If socks could talk, what would they complain about?</p>
+      <form class="flex flex-col w-full max-w-xs mx-auto gap-3">
+        <label class="option-label"><input type="radio" name="mcq3" value="Smelly shoes" class="mr-2"> Smelly shoes</label>
+        <label class="option-label"><input type="radio" name="mcq3" value="Laundry rollercoaster" class="mr-2"> Laundry machine rollercoaster</label>
+        <label class="option-label"><input type="radio" name="mcq3" value="Losing partner" class="mr-2"> Always losing their partner</label>
+        <label class="option-label"><input type="radio" name="mcq3" value="Forced puppets" class="mr-2"> Being forced to become puppets</label>
+      </form>
+    </div>
+    
+  </div>
+  <div id="submitContainer" class="w-full flex justify-center mt-10 hidden">
+    <button id="submitBtn" class="px-10 py-4 rounded-full bg-pink-500 text-white font-bold text-xl shadow-lg hover:bg-pink-600 transition">Submit</button>
+  </div>
+</div>
+<!-- Popup card 1 -->
+  <div id="popup1" class="fixed inset-0 flex items-center justify-center bg-white/80 z-50 hidden">
+    <div class="glass bg-white/90 shadow-2xl rounded-3xl max-w-md w-full p-10 text-center fade-in">
+      <div class="text-6xl mb-4">❗</div>
+      <p class="text-rose-600 text-xl mb-8">It's your bday fool, why are you attempting a MCQ on this beautiful day?</p>
+      <button id="nextBtn" class="px-8 py-3 rounded-full bg-pink-500 text-white font-bold text-lg shadow hover:bg-pink-600 transition">Next</button>
+    </div>
+  </div>
+  <!-- Popup card 2 -->
+  <div id="popup2" class="fixed inset-0 flex items-center justify-center bg-white/80 z-50 hidden">
+    <div class="glass bg-white/90 shadow-2xl rounded-3xl max-w-md w-full p-10 text-center fade-in">
+      <p class="text-rose-600 text-xl mb-8">Are you ready for further steps?</p>
+      <button id="yesBtn" class="px-8 py-3 rounded-full bg-rose-500 text-white font-bold text-lg shadow hover:bg-rose-600 transition">Yes</button>
+    </div>
+  </div>
+  <!-- Popup card 3: Select favorite number -->
+  <div id="popup3" class="fixed inset-0 flex items-center justify-center bg-white/80 z-50 hidden">
+    <div class="glass bg-white/90 shadow-2xl rounded-3xl max-w-md w-full p-10 text-center fade-in relative">
+      <div class="text-6xl mb-4">❤️</div>
+      <p class="text-rose-600 text-xl mb-6">Select your favourite number between 1 to 10</p>
+      <p class="text-pink-500 text-base mb-4">Select chote number warna agge mehnat hogi</p>
+      <select id="favNumber" class="mb-6 px-4 py-2 rounded-lg border-2 border-pink-300 focus:outline-none focus:border-pink-500 text-lg">
+        <option value="" disabled selected>Select a number</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+      </select>
+      <button id="favSubmitBtn" class="px-8 py-3 rounded-full bg-pink-500 text-white font-bold text-lg shadow hover:bg-pink-600 transition">Submit</button>
+    </div>
+  </div>
+  <!-- Popup card 4: Are you sure to proceed? -->
+  <div id="popup4" class="fixed inset-0 flex items-center justify-center bg-white/80 z-50 hidden">
+    <div id="popup4Card" class="glass bg-white/90 shadow-2xl rounded-3xl max-w-md w-full p-10 text-center fade-in relative" style="height: 300px;">
+      <p class="text-rose-600 text-xl mb-8">Are you sure to proceed further?</p>
+      <button id="finalYesBtn" class="px-8 py-3 rounded-full bg-rose-500 text-white font-bold text-lg shadow hover:bg-rose-600 transition absolute" style="left: 50%; top: 70%; transform: translate(-50%, -50%);">Yes</button>
+    </div>
+  </div>
+  <script>
+    // Highlight selected MCQ option
+    document.querySelectorAll('form').forEach(form => {
+      form.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+          form.querySelectorAll('.option-label').forEach(label => label.classList.remove('selected'));
+          this.closest('.option-label').classList.add('selected');
+          checkAllSelected();
+        });
+      });
+    });
+
+    // Show submit button when all MCQs are answered
+    function checkAllSelected() {
+      const mcq1 = document.querySelector('input[name="mcq1"]:checked');
+      const mcq2 = document.querySelector('input[name="mcq2"]:checked');
+      const mcq3 = document.querySelector('input[name="mcq3"]:checked');
+      const submitContainer = document.getElementById('submitContainer');
+      if (mcq1 && mcq2 && mcq3) {
+        submitContainer.classList.remove('hidden');
+      } else {
+        submitContainer.classList.add('hidden');
+      }
+    }
+
+    // Show popup on submit
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      document.getElementById('popup1').classList.remove('hidden');
+    });
+    // Show second popup on next
+    document.getElementById('nextBtn').addEventListener('click', function() {
+      document.getElementById('popup1').classList.add('hidden');
+      document.getElementById('popup2').classList.remove('hidden');
+    });
+    // Hide second popup on yes
+    document.getElementById('yesBtn').addEventListener('click', function() {
+      document.getElementById('popup2').classList.add('hidden');
+      document.getElementById('popup3').classList.remove('hidden');
+    });
+    // Show popup4 on favorite number submit
+    document.getElementById('favSubmitBtn').addEventListener('click', function() {
+      const num = document.getElementById('favNumber').value;
+      if (!num) {
+        document.getElementById('favNumber').classList.add('border-red-500');
+        return;
+      }
+      document.getElementById('popup3').classList.add('hidden');
+      document.getElementById('popup4').classList.remove('hidden');
+      window.moveYesTries = parseInt(num);
+      window.moveYesCount = 0;
+      moveYesButton();
+    });
+    // Move Yes button randomly
+    function moveYesButton() {
+      const btn = document.getElementById('finalYesBtn');
+      const card = document.getElementById('popup4Card');
+      if (window.moveYesCount < window.moveYesTries) {
+        const cardRect = card.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        const maxLeft = card.offsetWidth - btn.offsetWidth - 20;
+        const maxTop = card.offsetHeight - btn.offsetHeight - 20;
+        const left = Math.random() * maxLeft + 10;
+        const top = Math.random() * maxTop + 10;
+        btn.style.left = left + 'px';
+        btn.style.top = top + 'px';
+        btn.style.transform = 'none';
+      } else {
+        btn.style.left = '50%';
+        btn.style.top = '70%';
+        btn.style.transform = 'translate(-50%, -50%)';
+      }
+    }
+    // On Yes button click, move or redirect
+    document.getElementById('finalYesBtn').addEventListener('click', function() {
+      if (window.moveYesCount < window.moveYesTries) {
+        window.moveYesCount++;
+        moveYesButton();
+      } else {
+        window.location.href = 'mainpage.html';
+      }
+    });
+  </script>
+</body>
+</html>

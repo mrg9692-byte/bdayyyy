@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Wishes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: serif;
+    }
+    .fade-in { animation: fadeIn 1s ease-in-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass {
+      backdrop-filter: blur(8px) saturate(120%);
+      border: 1px solid rgba(255,182,193,0.2);
+    }
+    .flame {
+      transition: opacity 0.7s;
+      opacity: 1;
+    }
+    .flame.off {
+      opacity: 0;
+    }
+    .float-heart {
+      animation: floatHeart 3s infinite ease-in-out;
+    }
+    /* Keyframes for floating hearts animation */
+    @keyframes floatHeart {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-pink-50 via-rose-50 to-pink-100 min-h-screen flex flex-col items-center justify-center relative overflow-hidden font-serif text-rose-900">
+  <!-- Floating hearts -->
+  <svg class="absolute bottom-10 left-10 w-6 h-6 text-rose-300 opacity-90 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+  <svg class="absolute bottom-20 right-16 w-8 h-8 text-pink-400 opacity-30 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+  <svg class="absolute top-20 left-1/4 w-10 h-10 text-rose-200 opacity-25 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+
+  <div class="glass bg-white/70 shadow-2xl rounded-3xl max-w-xl w-full p-8 text-center space-y-6 fade-in mt-16">
+    <h1 class="text-3xl md:text-4xl font-bold text-rose-600 mb-6">Make a Wish!</h1>
+    <div class="flex flex-col items-center">
+      <!-- Simple Elegant Rectangular Cake SVG -->
+      <svg width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cake shadow -->
+        <ellipse cx="110" cy="170" rx="60" ry="10" fill="#fbb6ce" opacity="0.18"/>
+        <!-- Cake base -->
+        <rect x="40" y="80" width="140" height="60" rx="18" fill="#fff8e1" stroke="#fbb6ce" stroke-width="2"/>
+        <!-- Cake top icing -->
+        <rect x="50" y="70" width="120" height="20" rx="10" fill="#fbb6ce" stroke="#f9a8d4" stroke-width="1.5"/>
+        <!-- Candles -->
+        <g id="candles">
+          <rect x="70" y="40" width="8" height="30" rx="4" fill="#fcd34d" stroke="#fbbf24" stroke-width="1.5"/>
+          <rect x="106" y="40" width="8" height="30" rx="4" fill="#fbb6ce" stroke="#f472b6" stroke-width="1.5"/>
+          <rect x="142" y="40" width="8" height="30" rx="4" fill="#a7f3d0" stroke="#34d399" stroke-width="1.5"/>
+          <!-- Large static flames above candles -->
+          <ellipse class="flame" id="flame1" cx="74" cy="30" rx="7" ry="13" fill="#fbbf24"/>
+          <ellipse class="flame" id="flame2" cx="110" cy="30" rx="7" ry="13" fill="#fbbf24"/>
+          <ellipse class="flame" id="flame3" cx="146" cy="30" rx="7" ry="13" fill="#fbbf24"/>
+        </g>
+      </svg>
+      <button id="blowBtn" class="mt-8 px-8 py-3 rounded-full bg-pink-400 text-white font-bold shadow hover:bg-pink-500 transition text-lg">Blow Candles</button>
+      <p id="wishMsg" class="mt-8 text-rose-500 text-lg hidden">May all your wishes come true and Sada Meri Raho bbg 🎂</p>
+    </div>
+  </div>
+  <!-- Overlay card for wish message (hidden by default) -->
+  <div id="wishOverlay" class="fixed inset-0 flex items-center justify-center bg-white/80 z-50 hidden">
+    <div class="glass bg-white/90 shadow-2xl rounded-3xl max-w-xl w-full p-10 text-center fade-in">
+      <h2 class="text-3xl md:text-4xl font-bold text-rose-600 mb-6">🎉 🎉</h2>
+      <p class="text-rose-500 text-xl">May all your wishes come true and Sada Meri Raho bbg 🎂</p>
+      <button id="exitBtn" class="mt-8 px-8 py-3 rounded-full bg-rose-400 text-white font-bold shadow hover:bg-rose-500 transition text-lg">Exit</button>
+    </div>
+  </div>
+  <!-- Confetti canvas -->
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40 hidden"></canvas>
+  <!-- Floating hearts container -->
+  <div id="heartsContainer" class="fixed inset-0 pointer-events-none z-40 hidden"></div>
+  <script>
+    // Remove flame animation, just hide flames when blown
+    document.getElementById('blowBtn').onclick = function() {
+      ["flame1","flame2","flame3"].forEach(id => {
+        document.getElementById(id).classList.add('off');
+      });
+      // Show overlay card
+      document.getElementById('wishOverlay').classList.remove('hidden');
+      // Show confetti
+      startConfetti();
+      // Show floating hearts
+      startHearts();
+      // Add exit button event
+      document.getElementById('exitBtn').onclick = function() {
+        window.location.href = 'index.html';
+      };
+    };
+
+    // Confetti animation
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const confetti = [];
+      for (let i = 0; i < 120; i++) {
+        confetti.push({
+          x: Math.random()*canvas.width,
+          y: Math.random()*-canvas.height,
+          r: Math.random()*7+4,
+          d: Math.random()*canvas.height,
+          color: `hsl(${Math.random()*360},80%,70%)`,
+          tilt: Math.random()*10-5
+        });
+      }
+      function drawConfetti() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        confetti.forEach(c => {
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, c.r, c.r/2, c.tilt, 0, 2*Math.PI);
+          ctx.fillStyle = c.color;
+          ctx.fill();
+        });
+      }
+      function updateConfetti() {
+        confetti.forEach(c => {
+          c.y += 3 + Math.random()*2;
+          c.x += Math.sin(c.d/20)*2;
+          c.tilt += Math.random()*0.2-0.1;
+          if (c.y > canvas.height) c.y = Math.random()*-40;
+        });
+      }
+      function animate() {
+        drawConfetti();
+        updateConfetti();
+        requestAnimationFrame(animate);
+      }
+      animate();
+      setTimeout(()=>canvas.classList.add('hidden'),3500);
+    }
+
+    // Floating hearts animation
+    function startHearts() {
+      const container = document.getElementById('heartsContainer');
+      container.classList.remove('hidden');
+      container.innerHTML = '';
+      for (let i=0; i<12; i++) {
+        const heart = document.createElement('div');
+        heart.innerHTML = `<svg class="float-heart" style="position:absolute;left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${20+Math.random()*30}px;height:${20+Math.random()*30}px;opacity:${0.2+Math.random()*0.6};color:#fbb6ce;" fill="currentColor" viewBox="0 0 24 24"><path d='M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z'/></svg>`;
+        container.appendChild(heart);
+      }
+      setTimeout(()=>container.classList.add('hidden'),3500);
+    }
+
+    document.getElementById('exitBtn').onclick = function() {
+      window.location.href = 'index.html';
+    };
+  </script>
+</body>
+</html>

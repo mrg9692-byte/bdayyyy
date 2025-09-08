@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-30px) translateX(15px); }
+      100% { transform: translateY(0) translateX(0); }
+    }
+    .float-heart {
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes fallConfetti {
+      0% { transform: translateY(-10vh); }
+      100% { transform: translateY(110vh); }
+    }
+    .confetti { pointer-events: none; }
+    .glass {
+      backdrop-filter: blur(8px) saturate(120%);
+      border: 1px solid rgba(255,182,193,0.2);
+    }
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: linear-gradient(90deg,#fbb6ce,#f472b6);
+      color: white;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.75rem 1.25rem;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      cursor: pointer;
+      z-index: 50;
+      display: none;
+      transition: background 0.3s;
+    }
+    #scrollTopBtn:hover { background: linear-gradient(90deg,#f472b6,#fbb6ce); }
+    .play-btn {
+      background: linear-gradient(90deg,#fbb6ce,#f472b6);
+      color: white;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.75rem 2rem;
+      font-size: 1.25rem;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      cursor: pointer;
+      margin-bottom: 1rem;
+      transition: background 0.3s, transform 0.2s;
+      animation: fadeIn 1.2s;
+    }
+    .play-btn:hover { background: linear-gradient(90deg,#f472b6,#fbb6ce); transform: scale(1.05); }
+  </style>
+  <script>
+    // Confetti animation
+    document.addEventListener('DOMContentLoaded', function() {
+      const confettiColors = ['#fbb6ce', '#f472b6', '#f9a8d4', '#fca5a5', '#fcd34d'];
+      for(let i=0; i<40; i++) {
+        let confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.position = 'fixed';
+        confetti.style.top = Math.random()*100 + 'vh';
+        confetti.style.left = Math.random()*100 + 'vw';
+        confetti.style.width = '12px';
+        confetti.style.height = '12px';
+        confetti.style.background = confettiColors[Math.floor(Math.random()*confettiColors.length)];
+        confetti.style.borderRadius = '50%';
+        confetti.style.opacity = 0.7;
+        confetti.style.zIndex = 10;
+        confetti.style.animation = `fallConfetti ${2+Math.random()*3}s linear infinite`;
+        document.body.appendChild(confetti);
+      }
+    });
+    // Scroll to top button
+    window.addEventListener('scroll', function() {
+      document.getElementById('scrollTopBtn').style.display = window.scrollY > 200 ? 'block' : 'none';
+    });
+    function scrollToTop() {
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    // Play birthday song
+    function playSong() {
+      const audio = document.getElementById('birthdayAudio');
+      audio.play();
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-b from-pink-50 via-rose-50 to-pink-100 min-h-screen block font-serif text-rose-900">
+
+  <!-- Floating hearts -->
+  <svg class="absolute bottom-10 left-10 w-6 h-6 text-rose-300 opacity-90 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+  <svg class="absolute bottom-20 right-16 w-8 h-8 text-pink-400 opacity-30 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+  <svg class="absolute top-20 left-1/4 w-10 h-10 text-rose-200 opacity-25 float-heart" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 21s-6.716-4.35-9.33-7.68C.24 10.43 1.09 7.3 3.63 5.93a4.63 4.63 0 015.38.76L12 8.73l2.99-2.04a4.63 4.63 0 015.38-.76c2.54 1.37 3.39 4.5.96 7.39C18.716 16.65 12 21 12 21z"/>
+  </svg>
+
+  <!-- Content card -->
+  <div class="fade-in">
+    <h1 class="text-3xl md:text-4xl font-bold text-rose-600 mt-16 text-center">Happy Birthday My Love ❤️</h1>
+    <!-- Extra Section: Birthday Wishes -->
+  </div>
+  <!-- Carousel Section -->
+  <div class="fade-in min-h-screen flex items-center justify-center">
+    <div id="carousel" class="relative w-full max-w-lg">
+      <div id="carousel-cards">
+        <!-- Cards will be injected here by JS -->
+      </div>
+      <div id="carousel-counter" class="text-center text-rose-500 font-semibold text-lg mt-4">1/6</div>
+      <div class="flex justify-center mt-8">
+        <button id="nextBtn" class="px-8 py-3 rounded-full bg-pink-200 text-rose-700 font-bold shadow hover:bg-pink-300 transition text-lg">Next</button>
+      </div>
+    </div>
+  </div>
+  <!-- Popup Modal -->
+  <div id="popupModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 text-center max-w-sm">
+      <h2 class="text-2xl font-bold text-rose-600 mb-4">You've seen all Bakaa</h2>
+      <p class="mb-6 text-rose-500">Click Next again !</p>
+      <button id="finalNextBtn" class="px-8 py-3 rounded-full bg-pink-400 text-white font-bold shadow hover:bg-pink-500 transition text-lg">Next</button>
+    </div>
+  </div>
+  <script>
+    const cards = [
+      `<div class='glass bg-white/70 shadow-xl rounded-3xl p-10 text-center flex flex-col items-center text-xl min-h-[340px] flex justify-center'><p class='leading-relaxed'>You are so special to me. Not because of big things, but because you were there in small moments. You made me smile when I didn't even want to. You listened when I had no words. Love is not always about saying I love you. Sometimes, it's just feeling safe when someone is near. Feeling peace without trying. You are not just special. You are my quiet kind of love.</p></div>`,
+      `<div class='glass bg-white/70 shadow-xl rounded-3xl p-10 text-center flex flex-col items-center text-xl min-h-[340px] flex justify-center'><p class='leading-relaxed'>I love your existence. Not just your smile, not just your voice. I love everything you are when no one's watching. The quiet way you care, the strength in your softness, the chaos in your mind that still chooses to love. You don't even realize how much you mean to me. You're not just a person. You're peace. You're poetry. You're the reason someone like me still believes in love.</p></div>`,
+      `<div class='glass bg-white/70 shadow-xl rounded-3xl p-10 text-center flex flex-col items-center text-xl min-h-[340px] flex justify-center'><p class='leading-relaxed'>Even on the days we fight, even when we don't understand each other, I still choose you. Not because it's easy, but because you're worth it. Love isn't about being perfect. It's about holding on when everything feels like it's falling apart. It's about choosing the same person again and again, even through silence, confusion, and pain. And no matter how hard it gets, I will always choose you.</p></div>`,
+      `<div class='glass bg-white/70 shadow-xl rounded-3xl p-10 text-center flex flex-col items-center text-xl min-h-[340px] flex justify-center'><p class='leading-relaxed'>I want to be everything you dream of. I want to be the man who understands you. Not just the big things, but the small details too. I want you to tell me what you like, what makes you laugh, what makes you feel safe. Teach me how to love you the way you want to be loved. I want to listen, to learn. Your happiness means everything to me. And I'll never stop trying to be the man who brings it to you. I want to be the one who shows up for you. Who gets it right, learns from my mistakes. I'll always be ready to grow. To change. And to love you more deeply than I did yesterday. Tell me your dreams, your desires, your fears. And I promise I'll be right here. You deserve to be loved in a way that feels right to you. And I'm here, willing to do whatever it takes to be that person for you. Because you're my number one.</p></div>`,
+      `<div class='glass bg-white/70 shadow-xl rounded-3xl p-10 text-center flex flex-col items-center text-xl min-h-[340px] flex justify-center'><p class='leading-relaxed'>I love spending time with you more than anything else in the world. You are not just a moment of happiness, you are my favorite activity, my peace, my comfort. If it were possible, I'd spend every single second of my life with you. I don't want anyone else, just you. Your eyes make me smile and your presence kills all my insecurities. I love every single part of you. You are not just someone I care for, you are the one I never want to lose.</p></div>`,
+      `<div class='glass bg-white/70 shadow-xl rounded-3xl p-10 text-center flex flex-col items-center text-xl min-h-[340px] flex justify-center'><p class='leading-relaxed'>My love Language is different. It's not about big gifts or fancy words. It's in the little things. A gentle pinch, pressing your hand just to feel you're close. Hugging you from behind so you know I'm here. And yes, hearing you tell me 50 times to get out of bed. It's pulling your hair, teasing you just to see you laugh. My love language isn't in the words I speak. It's in the moments I create. Moments only you will ever understand.</p></div>`
+    ];
+    let current = 0;
+    function showCard(idx) {
+      document.getElementById('carousel-cards').innerHTML = cards[idx];
+      document.getElementById('carousel-counter').textContent = `${idx+1}/${cards.length}`;
+    }
+    document.getElementById('nextBtn').onclick = function() {
+      if (current < cards.length - 1) {
+        current++;
+        showCard(current);
+        if (current === cards.length - 1) {
+          // Optionally, you can highlight the last card
+        }
+      } else {
+        document.getElementById('popupModal').classList.remove('hidden');
+      }
+    };
+    document.getElementById('finalNextBtn').onclick = function() {
+      window.location.href = 'finalwishes.html';
+    };
+    showCard(current);
+  </script>
+</body>
+</html>
